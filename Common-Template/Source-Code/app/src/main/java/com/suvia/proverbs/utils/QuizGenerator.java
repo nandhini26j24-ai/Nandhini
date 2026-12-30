@@ -1,5 +1,6 @@
 package com.suvia.proverbs.utils;
 
+import com.suvia.proverbs.database.QuizQuestionBank;
 import com.suvia.proverbs.models.Proverb;
 import com.suvia.proverbs.models.QuizQuestion;
 
@@ -12,6 +13,7 @@ public final class QuizGenerator {
     public static final String MODE_TA_TO_EN = "TA_TO_EN";
     public static final String MODE_EN_TO_TA = "EN_TO_TA";
     public static final String MODE_MIXED = "MIXED";
+    public static final String MODE_MISSING_WORD = "MISSING_WORD";
 
     private QuizGenerator() {
     }
@@ -23,6 +25,17 @@ public final class QuizGenerator {
             int requestedCount,
             Random random
     ) {
+        if (MODE_MISSING_WORD.equals(mode)) {
+            List<QuizQuestion> bank = new ArrayList<>();
+            for (QuizQuestion item : QuizQuestionBank.getCuratedQuestions()) {
+                if (item.getPromptLabel().startsWith("Missing Word")) {
+                    bank.add(item);
+                }
+            }
+            Collections.shuffle(bank, random);
+            int count = Math.min(requestedCount, bank.size());
+            return new ArrayList<>(bank.subList(0, count));
+        }
         if (pool == null || pool.isEmpty() || allProverbs == null || allProverbs.size() < 2) {
             return Collections.emptyList();
         }

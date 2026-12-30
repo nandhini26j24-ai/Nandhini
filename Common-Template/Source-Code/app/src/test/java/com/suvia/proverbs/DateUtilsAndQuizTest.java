@@ -1,5 +1,6 @@
 package com.suvia.proverbs;
 
+import com.suvia.proverbs.database.QuizQuestionBank;
 import com.suvia.proverbs.models.Proverb;
 import com.suvia.proverbs.models.QuizQuestion;
 import com.suvia.proverbs.utils.DateUtils;
@@ -92,6 +93,18 @@ public class DateUtilsAndQuizTest {
         for (QuizQuestion q : questions) {
             assertEquals(4, q.getOptions().size());
             assertTrue(q.getCorrectIndex() >= 0 && q.getCorrectIndex() < 4);
+        }
+    }
+
+    @Test
+    public void quizQuestionBank_hasAtLeast30ValidFourOptionQuestions() {
+        List<QuizQuestion> bank = QuizQuestionBank.getCuratedQuestions();
+        assertTrue("Expected at least 30 quiz questions", bank.size() >= 30);
+        for (QuizQuestion q : bank) {
+            assertEquals(4, q.getOptions().size());
+            assertTrue(q.getCorrectIndex() >= 0 && q.getCorrectIndex() < 4);
+            assertTrue(q.getPromptText() != null && !q.getPromptText().trim().isEmpty());
+            assertTrue(q.getExplanation() != null && !q.getExplanation().trim().isEmpty());
         }
     }
 }
