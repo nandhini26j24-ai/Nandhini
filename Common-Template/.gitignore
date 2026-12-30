@@ -1,0 +1,23 @@
+# Build outputs
+**/build/
+**/.gradle/
+*.apk
+*.aab
+*.dex
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Local machine configuration
+local.properties
+**/local.properties
+
+# Logs and local binaries
+*.log
+*.exe
+
+# Keystores
+*.jks
+*.keystore

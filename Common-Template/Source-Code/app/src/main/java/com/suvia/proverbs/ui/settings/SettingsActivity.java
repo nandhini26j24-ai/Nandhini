@@ -1,0 +1,87 @@
+package com.suvia.proverbs.ui.settings;
+
+import android.os.Bundle;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.materialswitch.MaterialSwitch;
+import com.suvia.proverbs.R;
+import com.suvia.proverbs.data.PreferencesManager;
+import com.suvia.proverbs.data.ProverbRepository;
+
+public class SettingsActivity extends AppCompatActivity {
+    private PreferencesManager prefs;
+    private ProverbRepository repository;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_settings);
+
+        prefs = new PreferencesManager(this);
+        repository = new ProverbRepository(this);
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbar_settings);
+        toolbar.setNavigationOnClickListener(v -> finish());
+
+        MaterialSwitch switchTranslit = findViewById(R.id.switch_translit);
+        switchTranslit.setChecked(prefs.isShowTransliteration());
+        switchTranslit.setOnCheckedChangeListener((buttonView, isChecked) ->
+                prefs.setShowTransliteration(isChecked));
+
+        ChipGroup chipGroupFont = findViewById(R.id.chip_group_font);
+        float scale = prefs.getFontScale();
+        if (scale >= PreferencesManager.FONT_XLARGE - 0.01f) {
+            chipGroupFont.check(R.id.chip_font_xlarge);
+        } else if (scale >= PreferencesManager.FONT_LARGE - 0.01f) {
+            chipGroupFont.check(R.id.chip_font_large);
+        } else {
+            chipGroupFont.check(R.id.chip_font_normal);
+        }
+        chipGroupFont.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.contains(R.id.chip_font_xlarge)) {
+                prefs.setFontScale(PreferencesManager.FONT_XLARGE);
+            } else if (checkedIds.contains(R.id.chip_font_large)) {
+                prefs.setFontScale(PreferencesManager.FONT_LARGE);
+            } else {
+                prefs.setFontScale(PreferencesManager.FONT_NORMAL);
+            }
+        });
+
+        ChipGroup chipGroupTheme = findViewById(R.id.chip_group_theme);
+        int nightMode = prefs.getNightMode();
+        if (nightMode == AppCompatDelegate.MODE_NIGHT_YES) {
+            chipGroupTheme.check(R.id.chip_theme_dark);
+        } else if (nightMode == AppCompatDelegate.MODE_NIGHT_NO) {
+            chipGroupTheme.check(R.id.chip_theme_light);
+        } else {
+            chipGroupTheme.check(R.id.chip_theme_system);
+        }
+        chipGroupTheme.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            int nextMode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
+            if (checkedIds.contains(R.id.chip_theme_dark)) {
+                nextMode = AppCompatDelegate.MODE_NIGHT_YES;
+            } else if (checkedIds.contains(R.id.chip_theme_light)) {
+                nextMode = AppCompatDelegate.MODE_NIGHT_NO;
+            }
+            prefs.setNightMode(nextMode);
+            AppCompatDelegate.setDefaultNightMode(nextMode);
+        });
+
+        findViewById(R.id.btn_reset_progress).setOnClickListener(v ->
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.reset_confirm_title)
+                        .setMessage(R.string.reset_confirm_message)
+                        .setNegativeButton(R.string.cancel, null)
+                        .setPositiveButton(R.string.reset, (dialog, which) -> {
+                            repository.resetProgress();
+                            Toast.makeText(this, R.string.reset_done, Toast.LENGTH_SHORT).show();
+                        })
+                        .show());
+    }
+}

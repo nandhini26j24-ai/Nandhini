@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SUVIA</string>
+    <string name="app_tagline">Tamil &amp; English Proverbs</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_quiz">Quiz</string>
+    <string name="nav_saved">Saved</string>
+
+    <!-- Home -->
+    <string name="proverb_of_the_day">Proverb of the Day</string>
+    <string name="equivalent_english">English Equivalent</string>
+    <string name="stat_learned">Learned</string>
+    <string name="stat_favorites">Saved</string>
+    <string name="stat_streak">Day Streak</string>
+    <string name="quick_categories">Categories</string>
+    <string name="start_quiz_cta">Practice Quiz</string>
+    <string name="explore_all_cta">Explore All</string>
+
+    <!-- Explore -->
+    <string name="search_hint">Search Tamil, English, or meaning…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_learned">Learned</string>
+    <string name="filter_unlearned">Unlearned</string>
+    <string name="empty_proverbs">No proverbs match your search.</string>
+    <string name="add_proverb">Add Proverb</string>
+
+    <!-- Detail -->
+    <string name="detail_title">Proverb Detail</string>
+    <string name="label_tamil">Tamil Proverb</string>
+    <string name="label_transliteration">Transliteration</string>
+    <string name="label_literal">Literal Translation</string>
+    <string name="label_equivalent">Equivalent English Proverb</string>
+    <string name="label_meaning_en">Meaning &amp; Moral</string>
+    <string name="label_meaning_ta">தமிழ் விளக்கம்</string>
+    <string name="label_example">Usage Example</string>
+    <string name="action_favorite">Save</string>
+    <string name="action_favorited">Saved</string>
+    <string name="action_mark_learned">Mark Learned</string>
+    <string name="action_learned">Learned</string>
+    <string name="action_share">Share</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_speak">Listen</string>
+    <string name="action_previous">Previous</string>
+    <string name="action_next">Next</string>
+    <string name="copied_to_clipboard">Proverb copied to clipboard</string>
+    <string name="tts_unavailable">Speech is not available on this device</string>
+
+    <!-- Quiz -->
+    <string name="quiz_title">Proverb Quiz</string>
+    <string name="quiz_subtitle">Test your bilingual wisdom</string>
+    <string name="quiz_mode_label">Quiz Mode</string>
+    <string name="quiz_mode_ta_en">Tamil → English</string>
+    <string name="quiz_mode_en_ta">English → Tamil</string>
+    <string name="quiz_mode_mixed">Mixed</string>
+    <string name="quiz_length_label">Number of Questions</string>
+    <string name="quiz_category_label">Category</string>
+    <string name="quiz_start_button">Start Quiz</string>
+    <string name="quiz_history_title">Recent Quiz Attempts</string>
+    <string name="quiz_history_empty">No quiz attempts yet. Take your first quiz!</string>
+    <string name="quiz_next">Next Question</string>
+    <string name="quiz_finish">See Results</string>
+    <string name="quiz_correct">Correct!</string>
+    <string name="quiz_incorrect">Not quite — review the meaning below.</string>
+    <string name="quiz_result_title">Quiz Complete</string>
+    <string name="quiz_retry">Try Another Quiz</string>
+    <string name="quiz_done">Back to Home</string>
+
+    <!-- Favorites -->
+    <string name="saved_title">Saved &amp; Progress</string>
+    <string name="progress_by_category">Category Progress</string>
+    <string name="saved_proverbs">Bookmarked Proverbs</string>
+    <string name="saved_empty">Tap the heart icon on any proverb to save it here.</string>
+
+    <!-- Add Proverb -->
+    <string name="add_title">Add Custom Proverb</string>
+    <string name="hint_tamil_text">Tamil proverb script *</string>
+    <string name="hint_transliteration">Romanized transliteration *</string>
+    <string name="hint_literal">Literal English translation *</string>
+    <string name="hint_equivalent">Equivalent English proverb *</string>
+    <string name="hint_meaning_en">Meaning / moral in English *</string>
+    <string name="hint_meaning_ta">Short explanation in Tamil</string>
+    <string name="hint_example">Example usage sentence</string>
+    <string name="save_proverb">Save Proverb</string>
+    <string name="fill_required">Please fill in all required fields (*).</string>
+    <string name="proverb_saved">Custom proverb added to SUVIA!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_display">Reading Preferences</string>
+    <string name="settings_show_translit">Show transliteration</string>
+    <string name="settings_font_size">Reading text size</string>
+    <string name="font_normal">Normal</string>
+    <string name="font_large">Large</string>
+    <string name="font_xlarge">Extra Large</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_data">Learning Data</string>
+    <string name="reset_progress">Reset Learning Progress</string>
+    <string name="reset_confirm_title">Reset Progress?</string>
+    <string name="reset_confirm_message">This will clear learned status, favorites, streak logs, and quiz history. Seed proverbs will remain.</string>
+    <string name="reset_done">Learning progress has been reset.</string>
+    <string name="cancel">Cancel</string>
+    <string name="reset">Reset</string>
+    <string name="about_suvia">SUVIA v1.0.0 — Native Android (Java, XML, SQLite)</string>
+</resources>

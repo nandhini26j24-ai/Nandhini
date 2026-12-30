@@ -1,0 +1,187 @@
+package com.suvia.proverbs.ui.explore;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.textfield.TextInputEditText;
+import com.suvia.proverbs.R;
+import com.suvia.proverbs.data.PreferencesManager;
+import com.suvia.proverbs.data.ProverbRepository;
+import com.suvia.proverbs.model.Category;
+import com.suvia.proverbs.model.Proverb;
+import com.suvia.proverbs.ui.add.AddProverbActivity;
+import com.suvia.proverbs.ui.detail.ProverbDetailActivity;
+
+import java.util.List;
+
+public class ExploreFragment extends Fragment {
+    private static final String ARG_CATEGORY_ID = "arg_category_id";
+
+    private ProverbRepository repository;
+    private PreferencesManager prefs;
+    private ProverbAdapter adapter;
+
+    private TextInputEditText etSearch;
+    private ChipGroup chipGroupCategories;
+    private ChipGroup chipGroupStatus;
+    private TextView tvEmpty;
+
+    private Long selectedCategoryId = null;
+    private String selectedStatus = "ALL";
+    private String searchQuery = "";
+
+    public static ExploreFragment newInstance(long categoryId) {
+        ExploreFragment fragment = new ExploreFragment();
+        Bundle args = new Bundle();
+        args.putLong(ARG_CATEGORY_ID, categoryId);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState
+    ) {
+        return inflater.inflate(R.layout.fragment_explore, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        repository = new ProverbRepository(requireContext());
+        prefs = new PreferencesManager(requireContext());
+
+        if (getArguments() != null) {
+            long catArg = getArguments().getLong(ARG_CATEGORY_ID, -1L);
+            if (catArg > 0) {
+                selectedCategoryId = catArg;
+            }
+        }
+
+        etSearch = view.findViewById(R.id.et_search);
+        chipGroupCategories = view.findViewById(R.id.chip_group_categories);
+        chipGroupStatus = view.findViewById(R.id.chip_group_status);
+        tvEmpty = view.findViewById(R.id.tv_empty_explore);
+        RecyclerView rvProverbs = view.findViewById(R.id.rv_proverbs);
+
+        adapter = new ProverbAdapter(new ProverbAdapter.OnProverbClickListener() {
+            @Override
+            public void onProverbClick(Proverb proverb) {
+                Intent intent = new Intent(requireContext(), ProverbDetailActivity.class);
+                intent.putExtra(ProverbDetailActivity.EXTRA_PROVERB_ID, proverb.getId());
+                startActivity(intent);
+            }
+
+            @Override
+            public void onFavoriteToggle(Proverb proverb, int position) {
+                boolean next = !proverb.isFavorite();
+                repository.setFavorite(proverb.getId(), next);
+                proverb.setFavorite(next);
+                if (position >= 0) {
+                    adapter.notifyItemChanged(position);
+                } else {
+                    loadProverbs();
+                }
+            }
+        });
+
+        rvProverbs.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvProverbs.setAdapter(adapter);
+
+        setupCategoryChips();
+        setupStatusChips();
+
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                searchQuery = s == null ? "" : s.toString();
+                loadProverbs();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        view.findViewById(R.id.fab_add_proverb).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), AddProverbActivity.class)));
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        adapter.setDisplayPreferences(prefs.isShowTransliteration(), prefs.getFontScale());
+        loadProverbs();
+    }
+
+    private void setupCategoryChips() {
+        chipGroupCategories.removeAllViews();
+
+        Chip allChip = (Chip) LayoutInflater.from(requireContext())
+                .inflate(R.layout.item_filter_chip, chipGroupCategories, false);
+        allChip.setId(View.generateViewId());
+        allChip.setCheckable(true);
+        allChip.setText(R.string.filter_all);
+        allChip.setChecked(selectedCategoryId == null);
+        allChip.setOnClickListener(v -> {
+            selectedCategoryId = null;
+            loadProverbs();
+        });
+        chipGroupCategories.addView(allChip);
+
+        List<Category> categories = repository.getCategories();
+        for (Category cat : categories) {
+            Chip chip = (Chip) LayoutInflater.from(requireContext())
+                    .inflate(R.layout.item_filter_chip, chipGroupCategories, false);
+            chip.setId(View.generateViewId());
+            chip.setCheckable(true);
+            chip.setText(cat.getNameEn());
+            chip.setChecked(selectedCategoryId != null && selectedCategoryId == cat.getId());
+            chip.setOnClickListener(v -> {
+                selectedCategoryId = cat.getId();
+                loadProverbs();
+            });
+            chipGroupCategories.addView(chip);
+        }
+    }
+
+    private void setupStatusChips() {
+        chipGroupStatus.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.contains(R.id.chip_status_learned)) {
+                selectedStatus = "LEARNED";
+            } else if (checkedIds.contains(R.id.chip_status_unlearned)) {
+                selectedStatus = "UNLEARNED";
+            } else {
+                selectedStatus = "ALL";
+            }
+            loadProverbs();
+        });
+    }
+
+    private void loadProverbs() {
+        List<Proverb> list = repository.getProverbs(searchQuery, selectedCategoryId, selectedStatus);
+        adapter.submitList(list);
+        tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+}

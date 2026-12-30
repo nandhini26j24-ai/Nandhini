@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SUVIA" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/suvia_primary</item>
+        <item name="colorOnPrimary">@color/suvia_on_primary</item>
+        <item name="colorPrimaryContainer">@color/suvia_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/suvia_on_primary_container</item>
+
+        <item name="colorSecondary">@color/suvia_accent</item>
+        <item name="colorOnSecondary">@color/suvia_on_accent</item>
+        <item name="colorSecondaryContainer">@color/suvia_accent_container</item>
+        <item name="colorOnSecondaryContainer">@color/suvia_on_accent_container</item>
+
+        <item name="android:colorBackground">@color/suvia_background</item>
+        <item name="colorSurface">@color/suvia_surface</item>
+        <item name="colorSurfaceVariant">@color/suvia_surface_variant</item>
+        <item name="colorOnSurface">@color/suvia_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/suvia_text_secondary</item>
+        <item name="colorOutline">@color/suvia_outline</item>
+
+        <item name="android:statusBarColor">@color/suvia_primary_dark</item>
+        <item name="android:navigationBarColor">@color/suvia_surface</item>
+    </style>
+
+    <style name="Widget.SUVIA.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">@color/suvia_surface</item>
+        <item name="strokeColor">@color/suvia_outline</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+</resources>

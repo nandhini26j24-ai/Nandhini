@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="suvia_primary">#5BC0BE</color>
+    <color name="suvia_primary_dark">#3FA3A1</color>
+    <color name="suvia_primary_container">#174242</color>
+    <color name="suvia_on_primary">#072424</color>
+    <color name="suvia_on_primary_container">#C6ECEB</color>
+
+    <color name="suvia_accent">#F2A65A</color>
+    <color name="suvia_accent_container">#4B2C0D</color>
+    <color name="suvia_on_accent">#2D1803</color>
+    <color name="suvia_on_accent_container">#FCE4CA</color>
+
+    <color name="suvia_background">#0F1717</color>
+    <color name="suvia_surface">#182323</color>
+    <color name="suvia_surface_variant">#223030</color>
+    <color name="suvia_outline">#324545</color>
+
+    <color name="suvia_text_primary">#EAF2F2</color>
+    <color name="suvia_text_secondary">#A7BABA</color>
+    <color name="suvia_text_tertiary">#7F9494</color>
+
+    <color name="suvia_success">#5FD18F</color>
+    <color name="suvia_success_bg">#183A27</color>
+    <color name="suvia_error">#F27D72</color>
+    <color name="suvia_error_bg">#421F1C</color>
+    <color name="suvia_favorite">#FF6B76</color>
+    <color name="suvia_streak">#F5A65B</color>
+</resources>
