@@ -95,6 +95,8 @@ public class QuizFragment extends Fragment {
             mode = QuizGenerator.MODE_EN_TO_TA;
         } else if (modeId == R.id.chip_mode_mixed) {
             mode = QuizGenerator.MODE_MIXED;
+        } else if (modeId == R.id.chip_mode_missing) {
+            mode = QuizGenerator.MODE_MISSING_WORD;
         }
 
         int questionCount = chipGroupLength.getCheckedChipId() == R.id.chip_len_10 ? 10 : 5;

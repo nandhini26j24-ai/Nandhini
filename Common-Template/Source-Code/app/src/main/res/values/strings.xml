@@ -70,6 +70,7 @@
     <string name="quiz_mode_ta_en">Tamil → English</string>
     <string name="quiz_mode_en_ta">English → Tamil</string>
     <string name="quiz_mode_mixed">Mixed</string>
+    <string name="quiz_mode_missing">Missing Word</string>
     <string name="quiz_length_label">Number of Questions</string>
     <string name="quiz_category_label">Category</string>
     <string name="quiz_start_button">Start Quiz</string>

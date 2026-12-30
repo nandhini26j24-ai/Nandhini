@@ -70,6 +70,7 @@
     <string name="quiz_mode_ta_en">தமிழ் → ஆங்கிலம்</string>
     <string name="quiz_mode_en_ta">ஆங்கிலம் → தமிழ்</string>
     <string name="quiz_mode_mixed">கலப்பு</string>
+    <string name="quiz_mode_missing">விடுபட்ட சொல்</string>
     <string name="quiz_length_label">வினாக்களின் எண்ணிக்கை</string>
     <string name="quiz_category_label">வகை</string>
     <string name="quiz_start_button">வினாடி வினாவைத் தொடங்கு</string>
