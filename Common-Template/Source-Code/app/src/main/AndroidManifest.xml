@@ -49,6 +49,11 @@
             android:name=".activities.SettingsActivity"
             android:exported="false"
             android:parentActivityName=".activities.MainActivity" />
+
+        <activity
+            android:name=".activities.CategoriesActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.MainActivity" />
     </application>
 
 </manifest>

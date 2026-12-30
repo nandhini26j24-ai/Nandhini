@@ -1,5 +1,6 @@
 package com.suvia.proverbs.fragments;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -13,6 +14,8 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -26,6 +29,7 @@ import com.suvia.proverbs.database.PreferencesManager;
 import com.suvia.proverbs.database.ProverbRepository;
 import com.suvia.proverbs.models.Category;
 import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.activities.CategoriesActivity;
 import com.suvia.proverbs.activities.MainActivity;
 import com.suvia.proverbs.activities.ProverbDetailActivity;
 import com.suvia.proverbs.activities.SettingsActivity;
@@ -47,6 +51,18 @@ public class HomeFragment extends Fragment {
     private ChipGroup chipGroupCategories;
 
     private Proverb heroProverb;
+
+    private final ActivityResultLauncher<Intent> categoriesLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                    long categoryId = result.getData().getLongExtra(CategoriesActivity.EXTRA_CATEGORY_ID, -1L);
+                    if (categoryId > 0 && getActivity() instanceof MainActivity) {
+                        ((MainActivity) getActivity()).navigateToExplore(categoryId);
+                    }
+                }
+            }
+    );
 
     @Nullable
     @Override
@@ -146,6 +162,9 @@ public class HomeFragment extends Fragment {
 
         view.findViewById(R.id.card_home_settings).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), SettingsActivity.class)));
+
+        view.findViewById(R.id.btn_view_all_categories).setOnClickListener(v ->
+                categoriesLauncher.launch(new Intent(requireContext(), CategoriesActivity.class)));
 
         populateCategories();
     }

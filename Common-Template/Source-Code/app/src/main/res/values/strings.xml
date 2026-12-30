@@ -30,6 +30,8 @@
     <string name="home_quiz_sub">Practice &amp; score</string>
     <string name="home_explore_sub">Browse library</string>
     <string name="home_settings_sub">Theme &amp; text size</string>
+    <string name="categories_subtitle">Tap a category to view matching Tamil and English proverbs.</string>
+    <string name="view_all_grid">View Grid</string>
 
     <!-- Explore -->
     <string name="search_hint">Search Tamil, English, or meaning…</string>
