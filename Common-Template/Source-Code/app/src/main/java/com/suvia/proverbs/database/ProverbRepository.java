@@ -344,6 +344,24 @@ public class ProverbRepository {
         incrementStudyLog(db, false, true);
     }
 
+    public int getTotalQuizCount() {
+        return queryCount("SELECT COUNT(*) FROM " + SuviaDatabaseHelper.TABLE_QUIZ_ATTEMPTS);
+    }
+
+    public int getBestQuizScorePercent() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        String sql = "SELECT MAX(CAST(" + SuviaDatabaseHelper.COL_QUIZ_SCORE
+                + " AS REAL) * 100.0 / " + SuviaDatabaseHelper.COL_QUIZ_TOTAL + ")"
+                + " FROM " + SuviaDatabaseHelper.TABLE_QUIZ_ATTEMPTS
+                + " WHERE " + SuviaDatabaseHelper.COL_QUIZ_TOTAL + " > 0";
+        try (Cursor cursor = db.rawQuery(sql, null)) {
+            if (cursor.moveToFirst() && !cursor.isNull(0)) {
+                return Math.round(cursor.getFloat(0));
+            }
+        }
+        return 0;
+    }
+
     public List<QuizAttempt> getRecentQuizAttempts(int limit) {
         List<QuizAttempt> list = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();

@@ -75,6 +75,8 @@
     <string name="quiz_category_label">Category</string>
     <string name="quiz_start_button">Start Quiz</string>
     <string name="quiz_history_title">Recent Quiz Attempts</string>
+    <string name="quiz_best_score">Best Score</string>
+    <string name="quiz_total_taken">Quizzes Taken</string>
     <string name="quiz_history_empty">No quiz attempts yet. Take your first quiz!</string>
     <string name="quiz_next">Next Question</string>
     <string name="quiz_finish">See Results</string>

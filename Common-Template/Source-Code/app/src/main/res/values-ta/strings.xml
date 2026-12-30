@@ -75,6 +75,8 @@
     <string name="quiz_category_label">வகை</string>
     <string name="quiz_start_button">வினாடி வினாவைத் தொடங்கு</string>
     <string name="quiz_history_title">சமீபத்திய முயற்சிகள்</string>
+    <string name="quiz_best_score">சிறந்த மதிப்பெண்</string>
+    <string name="quiz_total_taken">எடுத்த வினாடி வினாக்கள்</string>
     <string name="quiz_history_empty">இன்னும் முயற்சிகள் இல்லை. முதல் வினாடி வினாவைத் தொடங்குங்கள்!</string>
     <string name="quiz_next">அடுத்த வினா</string>
     <string name="quiz_finish">முடிவுகளைப் பார்</string>

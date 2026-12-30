@@ -30,6 +30,8 @@ import java.util.List;
 public class QuizFragment extends Fragment {
     private ProverbRepository repository;
     private QuizHistoryAdapter historyAdapter;
+    private TextView tvBestScore;
+    private TextView tvTotalTaken;
     private TextView tvHistoryEmpty;
     private ChipGroup chipGroupMode;
     private ChipGroup chipGroupLength;
@@ -54,6 +56,8 @@ public class QuizFragment extends Fragment {
         chipGroupMode = view.findViewById(R.id.chip_group_quiz_mode);
         chipGroupLength = view.findViewById(R.id.chip_group_quiz_length);
         spinnerCategory = view.findViewById(R.id.spinner_quiz_category);
+        tvBestScore = view.findViewById(R.id.tv_quiz_best_score);
+        tvTotalTaken = view.findViewById(R.id.tv_quiz_total_taken);
         tvHistoryEmpty = view.findViewById(R.id.tv_quiz_history_empty);
         RecyclerView rvHistory = view.findViewById(R.id.rv_quiz_history);
 
@@ -69,7 +73,12 @@ public class QuizFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        List<QuizAttempt> attempts = repository.getRecentQuizAttempts(10);
+        int totalTaken = repository.getTotalQuizCount();
+        int bestPercent = repository.getBestQuizScorePercent();
+        tvTotalTaken.setText(String.valueOf(totalTaken));
+        tvBestScore.setText(bestPercent + "%");
+
+        List<QuizAttempt> attempts = repository.getRecentQuizAttempts(15);
         historyAdapter.submitList(attempts);
         tvHistoryEmpty.setVisibility(attempts.isEmpty() ? View.VISIBLE : View.GONE);
     }
