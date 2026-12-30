@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class SuviaDatabaseHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "suvia_proverbs.db";
-    public static final int DATABASE_VERSION = 1;
+    public static final int DATABASE_VERSION = 2;
 
     // categories table
     public static final String TABLE_CATEGORIES = "categories";
@@ -40,6 +40,11 @@ public class SuviaDatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_QUIZ_SCORE = "score";
     public static final String COL_QUIZ_TOTAL = "total_questions";
     public static final String COL_QUIZ_COMPLETED_AT = "completed_at";
+
+    // favorites table
+    public static final String TABLE_FAVORITES = "favorites";
+    public static final String COL_FAV_PROVERB_ID = "proverb_id";
+    public static final String COL_FAV_SAVED_AT = "saved_at";
 
     // study_log table
     public static final String TABLE_STUDY_LOG = "study_log";
@@ -109,7 +114,14 @@ public class SuviaDatabaseHelper extends SQLiteOpenHelper {
                 + COL_LOG_QUIZZES + " INTEGER NOT NULL DEFAULT 0"
                 + ")");
 
-        db.execSQL("CREATE INDEX idx_proverbs_category ON "
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_FAVORITES + " ("
+                + COL_FAV_PROVERB_ID + " INTEGER PRIMARY KEY, "
+                + COL_FAV_SAVED_AT + " INTEGER NOT NULL, "
+                + "FOREIGN KEY(" + COL_FAV_PROVERB_ID + ") REFERENCES "
+                + TABLE_PROVERBS + "(" + COL_PROV_ID + ") ON DELETE CASCADE"
+                + ")");
+
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_proverbs_category ON "
                 + TABLE_PROVERBS + "(" + COL_PROV_CATEGORY_ID + ")");
 
         ProverbSeedData.seedDatabase(db);
@@ -117,10 +129,18 @@ public class SuviaDatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_STUDY_LOG);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_QUIZ_ATTEMPTS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_PROVERBS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_CATEGORIES);
-        onCreate(db);
+        if (oldVersion < 2) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_FAVORITES + " ("
+                    + COL_FAV_PROVERB_ID + " INTEGER PRIMARY KEY, "
+                    + COL_FAV_SAVED_AT + " INTEGER NOT NULL, "
+                    + "FOREIGN KEY(" + COL_FAV_PROVERB_ID + ") REFERENCES "
+                    + TABLE_PROVERBS + "(" + COL_PROV_ID + ") ON DELETE CASCADE"
+                    + ")");
+            db.execSQL("INSERT OR IGNORE INTO " + TABLE_FAVORITES
+                    + " (" + COL_FAV_PROVERB_ID + ", " + COL_FAV_SAVED_AT + ") "
+                    + "SELECT " + COL_PROV_ID + ", " + COL_PROV_CREATED_AT
+                    + " FROM " + TABLE_PROVERBS
+                    + " WHERE " + COL_PROV_FAVORITE + " = 1");
+        }
     }
 }

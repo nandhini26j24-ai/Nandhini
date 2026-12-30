@@ -165,6 +165,17 @@ public class ProverbRepository {
         db.update(SuviaDatabaseHelper.TABLE_PROVERBS, values,
                 SuviaDatabaseHelper.COL_PROV_ID + " = ?",
                 new String[]{String.valueOf(id)});
+        if (favorite) {
+            ContentValues favValues = new ContentValues();
+            favValues.put(SuviaDatabaseHelper.COL_FAV_PROVERB_ID, id);
+            favValues.put(SuviaDatabaseHelper.COL_FAV_SAVED_AT, System.currentTimeMillis());
+            db.insertWithOnConflict(SuviaDatabaseHelper.TABLE_FAVORITES, null,
+                    favValues, SQLiteDatabase.CONFLICT_REPLACE);
+        } else {
+            db.delete(SuviaDatabaseHelper.TABLE_FAVORITES,
+                    SuviaDatabaseHelper.COL_FAV_PROVERB_ID + " = ?",
+                    new String[]{String.valueOf(id)});
+        }
     }
 
     public void setLearned(long id, boolean learned) {
@@ -205,7 +216,15 @@ public class ProverbRepository {
         values.put(SuviaDatabaseHelper.COL_PROV_LEARNED, 0);
         values.put(SuviaDatabaseHelper.COL_PROV_CUSTOM, 1);
         values.put(SuviaDatabaseHelper.COL_PROV_CREATED_AT, System.currentTimeMillis());
-        return db.insert(SuviaDatabaseHelper.TABLE_PROVERBS, null, values);
+        long newId = db.insert(SuviaDatabaseHelper.TABLE_PROVERBS, null, values);
+        if (newId > 0) {
+            ContentValues favValues = new ContentValues();
+            favValues.put(SuviaDatabaseHelper.COL_FAV_PROVERB_ID, newId);
+            favValues.put(SuviaDatabaseHelper.COL_FAV_SAVED_AT, System.currentTimeMillis());
+            db.insertWithOnConflict(SuviaDatabaseHelper.TABLE_FAVORITES, null,
+                    favValues, SQLiteDatabase.CONFLICT_REPLACE);
+        }
+        return newId;
     }
 
     public int getTotalCount() {
@@ -299,6 +318,7 @@ public class ProverbRepository {
         values.put(SuviaDatabaseHelper.COL_PROV_FAVORITE, 0);
         values.put(SuviaDatabaseHelper.COL_PROV_LEARNED, 0);
         db.update(SuviaDatabaseHelper.TABLE_PROVERBS, values, null, null);
+        db.delete(SuviaDatabaseHelper.TABLE_FAVORITES, null, null);
         db.delete(SuviaDatabaseHelper.TABLE_QUIZ_ATTEMPTS, null, null);
         db.delete(SuviaDatabaseHelper.TABLE_STUDY_LOG, null, null);
     }
