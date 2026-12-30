@@ -40,6 +40,7 @@ public class ExploreFragment extends Fragment {
     private TextInputEditText etSearch;
     private ChipGroup chipGroupCategories;
     private ChipGroup chipGroupStatus;
+    private TextView tvCount;
     private TextView tvEmpty;
 
     private Long selectedCategoryId = null;
@@ -94,6 +95,7 @@ public class ExploreFragment extends Fragment {
         }
         chipGroupCategories = view.findViewById(R.id.chip_group_categories);
         chipGroupStatus = view.findViewById(R.id.chip_group_status);
+        tvCount = view.findViewById(R.id.tv_proverb_count);
         tvEmpty = view.findViewById(R.id.tv_empty_explore);
         RecyclerView rvProverbs = view.findViewById(R.id.rv_proverbs);
 
@@ -198,6 +200,8 @@ public class ExploreFragment extends Fragment {
     private void loadProverbs() {
         List<Proverb> list = repository.getProverbs(searchQuery, selectedCategoryId, selectedStatus);
         adapter.submitList(list);
+        int count = list.size();
+        tvCount.setText("Showing " + count + (count == 1 ? " proverb" : " proverbs"));
         tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

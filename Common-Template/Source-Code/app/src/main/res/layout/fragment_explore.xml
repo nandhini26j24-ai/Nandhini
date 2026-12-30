@@ -94,6 +94,16 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/tv_proverb_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingBottom="6dp"
+            android:textColor="@color/suvia_text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
             android:id="@+id/tv_empty_explore"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
