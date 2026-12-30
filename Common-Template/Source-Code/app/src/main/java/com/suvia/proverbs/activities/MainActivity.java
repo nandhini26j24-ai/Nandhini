@@ -13,6 +13,8 @@ import com.suvia.proverbs.fragments.HomeFragment;
 import com.suvia.proverbs.fragments.QuizFragment;
 
 public class MainActivity extends AppCompatActivity {
+    public static final String EXTRA_OPEN_TAB = "extra_open_tab";
+
     private BottomNavigationView bottomNav;
     private boolean suppressNavListener = false;
 
@@ -44,7 +46,18 @@ public class MainActivity extends AppCompatActivity {
         });
 
         if (savedInstanceState == null) {
-            bottomNav.setSelectedItemId(R.id.nav_home);
+            int openTab = getIntent().getIntExtra(EXTRA_OPEN_TAB, R.id.nav_home);
+            bottomNav.setSelectedItemId(openTab);
+        }
+    }
+
+    @Override
+    protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        int openTab = intent.getIntExtra(EXTRA_OPEN_TAB, -1);
+        if (openTab != -1 && bottomNav != null) {
+            bottomNav.setSelectedItemId(openTab);
         }
     }
 

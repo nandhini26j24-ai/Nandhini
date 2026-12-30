@@ -128,4 +128,9 @@
     <string name="cancel">Cancel</string>
     <string name="reset">Reset</string>
     <string name="about_suvia">SUVIA v1.0.0 — Native Android (Java, XML, SQLite)</string>
+    <string name="settings_quiz_history">Quiz History</string>
+    <string name="settings_view_quiz_history">View Quiz History</string>
+    <string name="settings_about_title">About SUVIA</string>
+    <string name="settings_about_desc">SUVIA helps you learn 100 Tamil and English proverbs side by side with meanings, examples, favorites, and interactive quizzes.</string>
+    <string name="settings_offline_badge">100% Offline • No Sign-Up Required</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.suvia.proverbs.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -18,6 +20,7 @@ import com.suvia.proverbs.database.ProverbRepository;
 public class SettingsActivity extends AppCompatActivity {
     private PreferencesManager prefs;
     private ProverbRepository repository;
+    private TextView tvQuizSummary;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -93,6 +96,15 @@ public class SettingsActivity extends AppCompatActivity {
             AppCompatDelegate.setDefaultNightMode(nextMode);
         });
 
+        tvQuizSummary = findViewById(R.id.tv_settings_quiz_summary);
+        findViewById(R.id.btn_settings_view_history).setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.putExtra(MainActivity.EXTRA_OPEN_TAB, R.id.nav_quiz);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+        });
+
         findViewById(R.id.btn_reset_progress).setOnClickListener(v ->
                 new AlertDialog.Builder(this)
                         .setTitle(R.string.reset_confirm_title)
@@ -100,8 +112,21 @@ public class SettingsActivity extends AppCompatActivity {
                         .setNegativeButton(R.string.cancel, null)
                         .setPositiveButton(R.string.reset, (dialog, which) -> {
                             repository.resetProgress();
+                            updateQuizSummary();
                             Toast.makeText(this, R.string.reset_done, Toast.LENGTH_SHORT).show();
                         })
                         .show());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateQuizSummary();
+    }
+
+    private void updateQuizSummary() {
+        int taken = repository.getTotalQuizCount();
+        int best = repository.getBestQuizScorePercent();
+        tvQuizSummary.setText("Best Score: " + best + "%  •  Quizzes Taken: " + taken);
     }
 }

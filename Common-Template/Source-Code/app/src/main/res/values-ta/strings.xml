@@ -128,4 +128,9 @@
     <string name="cancel">ரத்து செய்</string>
     <string name="reset">மீட்டமை</string>
     <string name="about_suvia">SUVIA v1.0.0 — Native Android (Java, XML, SQLite)</string>
+    <string name="settings_quiz_history">வினாடி வினா வரலாறு</string>
+    <string name="settings_view_quiz_history">வரலாற்றைப் பார்க்க</string>
+    <string name="settings_about_title">SUVIA பற்றி</string>
+    <string name="settings_about_desc">100 தமிழ் மற்றும் ஆங்கிலப் பழமொழிகளை பொருள், எடுத்துக்காட்டு, பிடித்தவை மற்றும் வினாடி வினாக்களுடன் எளிதாகக் கற்க SUVIA உதவுகிறது.</string>
+    <string name="settings_offline_badge">100% ஆஃப்லைன் • பதிவு தேவையில்லை</string>
 </resources>
