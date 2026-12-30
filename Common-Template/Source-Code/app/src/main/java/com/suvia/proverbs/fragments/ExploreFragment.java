@@ -31,6 +31,7 @@ import java.util.List;
 
 public class ExploreFragment extends Fragment {
     private static final String ARG_CATEGORY_ID = "arg_category_id";
+    private static final String ARG_SEARCH_QUERY = "arg_search_query";
 
     private ProverbRepository repository;
     private PreferencesManager prefs;
@@ -46,9 +47,16 @@ public class ExploreFragment extends Fragment {
     private String searchQuery = "";
 
     public static ExploreFragment newInstance(long categoryId) {
+        return newInstance(categoryId, null);
+    }
+
+    public static ExploreFragment newInstance(long categoryId, String searchQuery) {
         ExploreFragment fragment = new ExploreFragment();
         Bundle args = new Bundle();
         args.putLong(ARG_CATEGORY_ID, categoryId);
+        if (searchQuery != null) {
+            args.putString(ARG_SEARCH_QUERY, searchQuery);
+        }
         fragment.setArguments(args);
         return fragment;
     }
@@ -74,9 +82,16 @@ public class ExploreFragment extends Fragment {
             if (catArg > 0) {
                 selectedCategoryId = catArg;
             }
+            String initialQuery = getArguments().getString(ARG_SEARCH_QUERY);
+            if (initialQuery != null && !initialQuery.trim().isEmpty()) {
+                searchQuery = initialQuery.trim();
+            }
         }
 
         etSearch = view.findViewById(R.id.et_search);
+        if (!searchQuery.isEmpty()) {
+            etSearch.setText(searchQuery);
+        }
         chipGroupCategories = view.findViewById(R.id.chip_group_categories);
         chipGroupStatus = view.findViewById(R.id.chip_group_status);
         tvEmpty = view.findViewById(R.id.tv_empty_explore);

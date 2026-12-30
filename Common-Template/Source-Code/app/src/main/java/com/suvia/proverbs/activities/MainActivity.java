@@ -45,9 +45,20 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void navigateToExplore(Long categoryId) {
-        ExploreFragment fragment = ExploreFragment.newInstance(categoryId == null ? -1L : categoryId);
+        navigateToExplore(categoryId, null);
+    }
+
+    public void navigateToExplore(Long categoryId, String searchQuery) {
+        ExploreFragment fragment = ExploreFragment.newInstance(
+                categoryId == null ? -1L : categoryId,
+                searchQuery
+        );
         bottomNav.setSelectedItemId(R.id.nav_explore);
         showFragment(fragment);
+    }
+
+    public void navigateToFavorites() {
+        bottomNav.setSelectedItemId(R.id.nav_saved);
     }
 
     public void navigateToQuiz() {

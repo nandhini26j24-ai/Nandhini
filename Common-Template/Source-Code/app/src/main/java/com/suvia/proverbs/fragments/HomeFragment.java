@@ -6,6 +6,7 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -16,6 +17,7 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.textfield.TextInputEditText;
 import com.suvia.proverbs.R;
 import com.suvia.proverbs.database.PreferencesManager;
 import com.suvia.proverbs.database.ProverbRepository;
@@ -73,6 +75,18 @@ public class HomeFragment extends Fragment {
         btnSettings.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), SettingsActivity.class)));
 
+        TextInputEditText etHomeSearch = view.findViewById(R.id.et_home_search);
+        etHomeSearch.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                String query = etHomeSearch.getText() == null ? "" : etHomeSearch.getText().toString().trim();
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).navigateToExplore(null, query);
+                }
+                return true;
+            }
+            return false;
+        });
+
         View cardHero = view.findViewById(R.id.card_hero);
         cardHero.setOnClickListener(v -> {
             if (heroProverb != null) {
@@ -100,17 +114,26 @@ public class HomeFragment extends Fragment {
             }
         });
 
-        view.findViewById(R.id.btn_explore_all).setOnClickListener(v -> {
+        view.findViewById(R.id.card_home_favorites).setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).navigateToFavorites();
+            }
+        });
+
+        view.findViewById(R.id.card_home_quiz).setOnClickListener(v -> {
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).navigateToQuiz();
+            }
+        });
+
+        view.findViewById(R.id.card_home_explore).setOnClickListener(v -> {
             if (getActivity() instanceof MainActivity) {
                 ((MainActivity) getActivity()).navigateToExplore(null);
             }
         });
 
-        view.findViewById(R.id.btn_start_quiz).setOnClickListener(v -> {
-            if (getActivity() instanceof MainActivity) {
-                ((MainActivity) getActivity()).navigateToQuiz();
-            }
-        });
+        view.findViewById(R.id.card_home_settings).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), SettingsActivity.class)));
 
         populateCategories();
     }
