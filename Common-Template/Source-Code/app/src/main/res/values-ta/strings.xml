@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SUVIA</string>
+    <string name="app_tagline">தமிழ் &amp; ஆங்கிலப் பழமொழிகள்</string>
+
+    <!-- Welcome Screen -->
+    <string name="welcome_tamil_subtitle">தமிழ் மற்றும் ஆங்கிலப் பழமொழிகள்</string>
+    <string name="welcome_description">தமிழ் மற்றும் ஆங்கிலப் பழமொழிகளை எளிதாகக் கற்றுக்கொள்ளுங்கள், பிடித்தவற்றைச் சேமியுங்கள், வினாடி வினா மூலம் பயிற்சி செய்யுங்கள்.</string>
+    <string name="welcome_get_started">தொடங்குவோம்</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_explore">பழமொழிகள்</string>
+    <string name="nav_quiz">வினாடி வினா</string>
+    <string name="nav_saved">சேமித்தவை</string>
+
+    <!-- Home -->
+    <string name="proverb_of_the_day">இன்றைய பழமொழி</string>
+    <string name="equivalent_english">ஆங்கில இணை பழமொழி</string>
+    <string name="stat_learned">கற்றவை</string>
+    <string name="stat_favorites">சேமித்தவை</string>
+    <string name="stat_streak">தொடர் நாட்கள்</string>
+    <string name="quick_categories">வகைகள்</string>
+    <string name="start_quiz_cta">வினாடி வினா</string>
+    <string name="explore_all_cta">அனைத்தும்</string>
+    <string name="home_quick_actions">விரைவு அணுகல்</string>
+    <string name="home_favorites_title">பிடித்தவை</string>
+    <string name="home_favorites_sub">சேமித்த பழமொழிகள்</string>
+    <string name="home_quiz_title">வினாடி வினா</string>
+    <string name="home_quiz_sub">பயிற்சி &amp; மதிப்பெண்</string>
+    <string name="home_explore_sub">நூலகத்தைப் பார்க்க</string>
+    <string name="home_settings_sub">தீம் &amp; மொழி</string>
+    <string name="categories_subtitle">பொருத்தமான பழமொழிகளைப் பார்க்க ஒரு வகையைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="view_all_grid">கட்டமாகப் பார்</string>
+
+    <!-- Explore -->
+    <string name="search_hint">தமிழ், ஆங்கிலம் அல்லது பொருளைத் தேடுக…</string>
+    <string name="filter_all">அனைத்தும்</string>
+    <string name="filter_learned">கற்றவை</string>
+    <string name="filter_unlearned">கற்காதவை</string>
+    <string name="empty_proverbs">உங்கள் தேடலுக்குப் பொருந்தும் பழமொழிகள் இல்லை.</string>
+    <string name="add_proverb">பழமொழி சேர்</string>
+
+    <!-- Detail -->
+    <string name="detail_title">பழமொழி விவரம்</string>
+    <string name="label_tamil">தமிழ் பழமொழி</string>
+    <string name="label_transliteration">உச்சரிப்பு</string>
+    <string name="label_literal">நேரடி மொழிபெயர்ப்பு</string>
+    <string name="label_equivalent">இணையான ஆங்கிலப் பழமொழி</string>
+    <string name="label_meaning_en">பொருள் &amp; நீதி</string>
+    <string name="label_meaning_ta">தமிழ் விளக்கம்</string>
+    <string name="label_example">பயன்பாட்டு எடுத்துக்காட்டு</string>
+    <string name="action_favorite">சேமி</string>
+    <string name="action_favorited">சேமிக்கப்பட்டது</string>
+    <string name="action_mark_learned">கற்றதாகக் குறி</string>
+    <string name="action_learned">கற்றவை</string>
+    <string name="action_share">பகிர்</string>
+    <string name="action_copy">நகலெடு</string>
+    <string name="action_speak">கேள்</string>
+    <string name="action_previous">முந்தையது</string>
+    <string name="action_next">அடுத்தது</string>
+    <string name="copied_to_clipboard">பழமொழி நகலெடுக்கப்பட்டது</string>
+    <string name="tts_unavailable">இந்தச் சாதனத்தில் குரல் வசதி கிடைக்கவில்லை</string>
+
+    <!-- Quiz -->
+    <string name="quiz_title">பழமொழி வினாடி வினா</string>
+    <string name="quiz_subtitle">உங்கள் தமிழ் &amp; ஆங்கில அறிவைச் சோதிக்கவும்</string>
+    <string name="quiz_mode_label">வினாடி வினா வகை</string>
+    <string name="quiz_mode_ta_en">தமிழ் → ஆங்கிலம்</string>
+    <string name="quiz_mode_en_ta">ஆங்கிலம் → தமிழ்</string>
+    <string name="quiz_mode_mixed">கலப்பு</string>
+    <string name="quiz_length_label">வினாக்களின் எண்ணிக்கை</string>
+    <string name="quiz_category_label">வகை</string>
+    <string name="quiz_start_button">வினாடி வினாவைத் தொடங்கு</string>
+    <string name="quiz_history_title">சமீபத்திய முயற்சிகள்</string>
+    <string name="quiz_history_empty">இன்னும் முயற்சிகள் இல்லை. முதல் வினாடி வினாவைத் தொடங்குங்கள்!</string>
+    <string name="quiz_next">அடுத்த வினா</string>
+    <string name="quiz_finish">முடிவுகளைப் பார்</string>
+    <string name="quiz_correct">சரியான விடை!</string>
+    <string name="quiz_incorrect">தவறான விடை — கீழே உள்ள பொருளைப் பார்க்கவும்.</string>
+    <string name="quiz_result_title">வினாடி வினா முடிந்தது</string>
+    <string name="quiz_retry">மீண்டும் முயற்சி செய்</string>
+    <string name="quiz_done">முகப்பிற்குத் திரும்பு</string>
+
+    <!-- Favorites -->
+    <string name="saved_title">சேமித்தவை &amp; முன்னேற்றம்</string>
+    <string name="progress_by_category">வகை வாரியான முன்னேற்றம்</string>
+    <string name="saved_proverbs">பிடித்த பழமொழிகள்</string>
+    <string name="saved_empty">பிடித்த பழமொழியைச் சேமிக்க இதயக் குறியைத் தட்டவும்.</string>
+
+    <!-- Add Proverb -->
+    <string name="add_title">புதிய பழமொழி சேர்</string>
+    <string name="hint_tamil_text">தமிழ் பழமொழி *</string>
+    <string name="hint_transliteration">ஆங்கில எழுத்தில் உச்சரிப்பு *</string>
+    <string name="hint_literal">நேரடி ஆங்கில மொழிபெயர்ப்பு *</string>
+    <string name="hint_equivalent">இணையான ஆங்கிலப் பழமொழி *</string>
+    <string name="hint_meaning_en">ஆங்கிலப் பொருள் *</string>
+    <string name="hint_meaning_ta">தமிழ் விளக்கம்</string>
+    <string name="hint_example">எடுத்துக்காட்டு வாக்கியம்</string>
+    <string name="save_proverb">பழமொழியைச் சேமி</string>
+    <string name="fill_required">தேவையான அனைத்துப் புலங்களையும் (*) நிரப்பவும்.</string>
+    <string name="proverb_saved">புதிய பழமொழி SUVIA-வில் சேர்க்கப்பட்டது!</string>
+
+    <!-- Settings -->
+    <string name="settings_title">அமைப்புகள்</string>
+    <string name="settings_language">மொழி</string>
+    <string name="lang_english">English</string>
+    <string name="lang_tamil">தமிழ் (Tamil)</string>
+    <string name="settings_display">வாசிப்பு அமைப்புகள்</string>
+    <string name="settings_show_translit">உச்சரிப்பைக் காட்டு</string>
+    <string name="settings_font_size">எழுத்து அளவு</string>
+    <string name="font_normal">சாதாரணம்</string>
+    <string name="font_large">பெரியது</string>
+    <string name="font_xlarge">மிகப் பெரியது</string>
+    <string name="settings_theme">தோற்றம்</string>
+    <string name="theme_system">கணினி இயல்புநிலை</string>
+    <string name="theme_light">வெளிச்சம்</string>
+    <string name="theme_dark">இருள்</string>
+    <string name="settings_data">கற்றல் தரவு</string>
+    <string name="reset_progress">முன்னேற்றத்தை மீட்டமை</string>
+    <string name="reset_confirm_title">முன்னேற்றத்தை மீட்டமைக்கவா?</string>
+    <string name="reset_confirm_message">இது கற்றவை, பிடித்தவை, தொடர் நாட்கள் மற்றும் வினாடி வினா வரலாற்றை அழிக்கும். பழமொழிகள் பாதுகாப்பாக இருக்கும்.</string>
+    <string name="reset_done">கற்றல் முன்னேற்றம் மீட்டமைக்கப்பட்டது.</string>
+    <string name="cancel">ரத்து செய்</string>
+    <string name="reset">மீட்டமை</string>
+    <string name="about_suvia">SUVIA v1.0.0 — Native Android (Java, XML, SQLite)</string>
+</resources>

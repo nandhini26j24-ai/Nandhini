@@ -103,6 +103,9 @@
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_tamil">தமிழ் (Tamil)</string>
     <string name="settings_display">Reading Preferences</string>
     <string name="settings_show_translit">Show transliteration</string>
     <string name="settings_font_size">Reading text size</string>

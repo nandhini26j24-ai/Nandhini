@@ -6,6 +6,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.chip.ChipGroup;
@@ -28,6 +29,25 @@ public class SettingsActivity extends AppCompatActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar_settings);
         toolbar.setNavigationOnClickListener(v -> finish());
+
+        ChipGroup chipGroupLanguage = findViewById(R.id.chip_group_language);
+        String currentLang = prefs.getLanguage();
+        if (PreferencesManager.LANG_TAMIL.equals(currentLang)) {
+            chipGroupLanguage.check(R.id.chip_lang_tamil);
+        } else {
+            chipGroupLanguage.check(R.id.chip_lang_english);
+        }
+        chipGroupLanguage.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            String nextLang = checkedIds.contains(R.id.chip_lang_tamil)
+                    ? PreferencesManager.LANG_TAMIL
+                    : PreferencesManager.LANG_ENGLISH;
+            if (!nextLang.equals(prefs.getLanguage())) {
+                prefs.setLanguage(nextLang);
+                AppCompatDelegate.setApplicationLocales(
+                        LocaleListCompat.forLanguageTags(nextLang)
+                );
+            }
+        });
 
         MaterialSwitch switchTranslit = findViewById(R.id.switch_translit);
         switchTranslit.setChecked(prefs.isShowTransliteration());

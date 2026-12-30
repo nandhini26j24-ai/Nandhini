@@ -10,6 +10,10 @@ public class PreferencesManager {
     private static final String KEY_SHOW_TRANSLIT = "show_transliteration";
     private static final String KEY_FONT_SCALE = "font_scale";
     private static final String KEY_NIGHT_MODE = "night_mode";
+    private static final String KEY_LANGUAGE = "app_language";
+
+    public static final String LANG_ENGLISH = "en";
+    public static final String LANG_TAMIL = "ta";
 
     public static final float FONT_NORMAL = 1.0f;
     public static final float FONT_LARGE = 1.15f;
@@ -43,5 +47,13 @@ public class PreferencesManager {
 
     public void setNightMode(int mode) {
         prefs.edit().putInt(KEY_NIGHT_MODE, mode).apply();
+    }
+
+    public String getLanguage() {
+        return prefs.getString(KEY_LANGUAGE, LANG_ENGLISH);
+    }
+
+    public void setLanguage(String languageTag) {
+        prefs.edit().putString(KEY_LANGUAGE, languageTag).apply();
     }
 }
