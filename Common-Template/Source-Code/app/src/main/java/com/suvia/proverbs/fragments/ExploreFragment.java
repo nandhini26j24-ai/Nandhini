@@ -204,11 +204,28 @@ public class ExploreFragment extends Fragment {
         List<Proverb> list = repository.getProverbs(searchQuery, selectedCategoryId, selectedStatus);
         adapter.submitList(list);
         int count = list.size();
-        String label = "Showing " + count + (count == 1 ? " proverb" : " proverbs");
+        String trimmed = searchQuery == null ? "" : searchQuery.trim();
+        String label;
+        if (!trimmed.isEmpty()) {
+            label = "Found " + count + (count == 1 ? " proverb" : " proverbs")
+                    + " for \"" + trimmed + "\"";
+        } else {
+            label = "Showing " + count + (count == 1 ? " proverb" : " proverbs");
+        }
         if (selectedCategoryId != null && selectedCategoryId > 0 && !list.isEmpty()) {
             label += " in " + list.get(0).getCategoryNameEn();
         }
         tvCount.setText(label);
-        tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+        if (list.isEmpty()) {
+            if (!trimmed.isEmpty()) {
+                tvEmpty.setText("No proverbs found for \"" + trimmed
+                        + "\".\nTry another Tamil or English keyword.");
+            } else {
+                tvEmpty.setText(R.string.empty_proverbs);
+            }
+            tvEmpty.setVisibility(View.VISIBLE);
+        } else {
+            tvEmpty.setVisibility(View.GONE);
+        }
     }
 }

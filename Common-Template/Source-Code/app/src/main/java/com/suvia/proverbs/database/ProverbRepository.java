@@ -148,8 +148,10 @@ public class ProverbRepository {
                     .append(" OR p.").append(SuviaDatabaseHelper.COL_PROV_LITERAL).append(" LIKE ?")
                     .append(" OR p.").append(SuviaDatabaseHelper.COL_PROV_EQUIVALENT).append(" LIKE ?")
                     .append(" OR p.").append(SuviaDatabaseHelper.COL_PROV_MEANING_EN).append(" LIKE ?")
-                    .append(" OR p.").append(SuviaDatabaseHelper.COL_PROV_MEANING_TA).append(" LIKE ?)");
-            for (int i = 0; i < 6; i++) {
+                    .append(" OR p.").append(SuviaDatabaseHelper.COL_PROV_MEANING_TA).append(" LIKE ?")
+                    .append(" OR c.").append(SuviaDatabaseHelper.COL_CAT_NAME_EN).append(" LIKE ?")
+                    .append(" OR c.").append(SuviaDatabaseHelper.COL_CAT_NAME_TA).append(" LIKE ?)");
+            for (int i = 0; i < 8; i++) {
                 args.add(like);
             }
         }
