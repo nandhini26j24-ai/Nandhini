@@ -41,9 +41,11 @@ public class ProverbRepository {
                     + " = c." + SuviaDatabaseHelper.COL_CAT_ID;
 
     private final SuviaDatabaseHelper dbHelper;
+    private final PreferencesManager prefs;
 
     public ProverbRepository(Context context) {
         this.dbHelper = SuviaDatabaseHelper.getInstance(context);
+        this.prefs = new PreferencesManager(context);
     }
 
     public List<Category> getCategories() {
@@ -120,12 +122,28 @@ public class ProverbRepository {
     }
 
     public Proverb getProverbOfTheDay() {
+        String today = DateUtils.todayIso();
+        String savedDate = prefs.getDailyProverbDate();
+        long savedId = prefs.getDailyProverbId();
+
+        if (today.equals(savedDate) && savedId > 0) {
+            Proverb saved = getProverbById(savedId);
+            if (saved != null) {
+                return saved;
+            }
+        }
+
         List<Proverb> all = getAllProverbs();
         if (all.isEmpty()) {
             return null;
         }
         int index = Math.abs(DateUtils.dayOfYearIndex()) % all.size();
-        return all.get(index);
+        Proverb chosen = all.get(index);
+        if (chosen.getId() == savedId && all.size() > 1) {
+            chosen = all.get((index + 1) % all.size());
+        }
+        prefs.setDailyProverb(today, chosen.getId());
+        return chosen;
     }
 
     public long getAdjacentProverbId(long currentId, boolean next) {

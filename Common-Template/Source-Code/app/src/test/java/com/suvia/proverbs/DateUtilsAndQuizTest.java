@@ -15,9 +15,25 @@ import java.util.Random;
 import java.util.Set;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 
 public class DateUtilsAndQuizTest {
+
+    @Test
+    public void dayOfYearIndex_sameThroughoutDayAndChangesNextDay() {
+        Calendar morning = Calendar.getInstance();
+        morning.set(2026, Calendar.DECEMBER, 30, 8, 0, 0);
+
+        Calendar evening = Calendar.getInstance();
+        evening.set(2026, Calendar.DECEMBER, 30, 22, 30, 0);
+
+        Calendar nextDay = Calendar.getInstance();
+        nextDay.set(2026, Calendar.DECEMBER, 31, 0, 5, 0);
+
+        assertEquals(DateUtils.dayOfYearIndex(morning), DateUtils.dayOfYearIndex(evening));
+        assertNotEquals(DateUtils.dayOfYearIndex(morning), DateUtils.dayOfYearIndex(nextDay));
+    }
 
     @Test
     public void calculateStreak_consecutiveDays() {

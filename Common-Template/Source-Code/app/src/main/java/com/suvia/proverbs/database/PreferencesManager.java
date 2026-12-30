@@ -11,6 +11,8 @@ public class PreferencesManager {
     private static final String KEY_FONT_SCALE = "font_scale";
     private static final String KEY_NIGHT_MODE = "night_mode";
     private static final String KEY_LANGUAGE = "app_language";
+    private static final String KEY_DAILY_DATE = "daily_proverb_date";
+    private static final String KEY_DAILY_PROVERB_ID = "daily_proverb_id";
 
     public static final String LANG_ENGLISH = "en";
     public static final String LANG_TAMIL = "ta";
@@ -55,5 +57,20 @@ public class PreferencesManager {
 
     public void setLanguage(String languageTag) {
         prefs.edit().putString(KEY_LANGUAGE, languageTag).apply();
+    }
+
+    public String getDailyProverbDate() {
+        return prefs.getString(KEY_DAILY_DATE, "");
+    }
+
+    public long getDailyProverbId() {
+        return prefs.getLong(KEY_DAILY_PROVERB_ID, -1L);
+    }
+
+    public void setDailyProverb(String isoDate, long proverbId) {
+        prefs.edit()
+                .putString(KEY_DAILY_DATE, isoDate)
+                .putLong(KEY_DAILY_PROVERB_ID, proverbId)
+                .apply();
     }
 }

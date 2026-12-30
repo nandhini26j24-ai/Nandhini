@@ -25,7 +25,10 @@ public final class DateUtils {
     }
 
     public static int dayOfYearIndex() {
-        Calendar cal = Calendar.getInstance();
+        return dayOfYearIndex(Calendar.getInstance());
+    }
+
+    public static int dayOfYearIndex(Calendar cal) {
         return cal.get(Calendar.DAY_OF_YEAR) + cal.get(Calendar.YEAR) * 366;
     }
 
