@@ -1,15 +1,15 @@
-package com.suvia.proverbs.data;
+package com.suvia.proverbs.database;
 
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
-import com.suvia.proverbs.model.Category;
-import com.suvia.proverbs.model.CategoryProgress;
-import com.suvia.proverbs.model.Proverb;
-import com.suvia.proverbs.model.QuizAttempt;
-import com.suvia.proverbs.util.DateUtils;
+import com.suvia.proverbs.models.Category;
+import com.suvia.proverbs.models.CategoryProgress;
+import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.models.QuizAttempt;
+import com.suvia.proverbs.utils.DateUtils;
 
 import java.util.ArrayList;
 import java.util.Calendar;

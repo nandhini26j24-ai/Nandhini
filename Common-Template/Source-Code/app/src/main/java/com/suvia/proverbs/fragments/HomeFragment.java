@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.home;
+package com.suvia.proverbs.fragments;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,13 +17,13 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.data.PreferencesManager;
-import com.suvia.proverbs.data.ProverbRepository;
-import com.suvia.proverbs.model.Category;
-import com.suvia.proverbs.model.Proverb;
-import com.suvia.proverbs.ui.MainActivity;
-import com.suvia.proverbs.ui.detail.ProverbDetailActivity;
-import com.suvia.proverbs.ui.settings.SettingsActivity;
+import com.suvia.proverbs.database.PreferencesManager;
+import com.suvia.proverbs.database.ProverbRepository;
+import com.suvia.proverbs.models.Category;
+import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.activities.MainActivity;
+import com.suvia.proverbs.activities.ProverbDetailActivity;
+import com.suvia.proverbs.activities.SettingsActivity;
 
 import java.util.List;
 

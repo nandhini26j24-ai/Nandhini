@@ -1,4 +1,4 @@
-package com.suvia.proverbs.model;
+package com.suvia.proverbs.models;
 
 public class QuizAttempt {
     private final long id;

@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.settings;
+package com.suvia.proverbs.activities;
 
 import android.os.Bundle;
 import android.widget.Toast;
@@ -11,8 +11,8 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.data.PreferencesManager;
-import com.suvia.proverbs.data.ProverbRepository;
+import com.suvia.proverbs.database.PreferencesManager;
+import com.suvia.proverbs.database.ProverbRepository;
 
 public class SettingsActivity extends AppCompatActivity {
     private PreferencesManager prefs;

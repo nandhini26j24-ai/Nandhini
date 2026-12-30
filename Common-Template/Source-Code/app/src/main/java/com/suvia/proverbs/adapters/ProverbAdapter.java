@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.explore;
+package com.suvia.proverbs.adapters;
 
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.model.Proverb;
+import com.suvia.proverbs.models.Proverb;
 
 import java.util.ArrayList;
 import java.util.List;

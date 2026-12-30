@@ -1,4 +1,4 @@
-package com.suvia.proverbs.data;
+package com.suvia.proverbs.database;
 
 import android.content.ContentValues;
 import android.database.sqlite.SQLiteDatabase;

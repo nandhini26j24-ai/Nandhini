@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.quiz;
+package com.suvia.proverbs.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -7,7 +7,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.ui.MainActivity;
+import com.suvia.proverbs.activities.MainActivity;
 
 public class QuizResultActivity extends AppCompatActivity {
     public static final String EXTRA_SCORE = "extra_score";

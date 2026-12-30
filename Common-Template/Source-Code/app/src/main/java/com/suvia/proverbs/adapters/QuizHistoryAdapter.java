@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.quiz;
+package com.suvia.proverbs.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,8 +9,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.model.QuizAttempt;
-import com.suvia.proverbs.util.DateUtils;
+import com.suvia.proverbs.models.QuizAttempt;
+import com.suvia.proverbs.utils.DateUtils;
 
 import java.util.ArrayList;
 import java.util.List;

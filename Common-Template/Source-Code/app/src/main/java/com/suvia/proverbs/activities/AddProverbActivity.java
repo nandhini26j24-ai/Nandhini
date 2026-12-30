@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.add;
+package com.suvia.proverbs.activities;
 
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
@@ -10,8 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.textfield.TextInputEditText;
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.data.ProverbRepository;
-import com.suvia.proverbs.model.Category;
+import com.suvia.proverbs.database.ProverbRepository;
+import com.suvia.proverbs.models.Category;
 
 import java.util.List;
 

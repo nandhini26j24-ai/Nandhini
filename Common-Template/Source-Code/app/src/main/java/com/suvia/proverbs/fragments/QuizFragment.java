@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.quiz;
+package com.suvia.proverbs.fragments;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,10 +17,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.chip.ChipGroup;
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.data.ProverbRepository;
-import com.suvia.proverbs.model.Category;
-import com.suvia.proverbs.model.QuizAttempt;
-import com.suvia.proverbs.util.QuizGenerator;
+import com.suvia.proverbs.activities.QuizActivity;
+import com.suvia.proverbs.adapters.QuizHistoryAdapter;
+import com.suvia.proverbs.database.ProverbRepository;
+import com.suvia.proverbs.models.Category;
+import com.suvia.proverbs.models.QuizAttempt;
+import com.suvia.proverbs.utils.QuizGenerator;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.suvia.proverbs.util;
+package com.suvia.proverbs.utils;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;

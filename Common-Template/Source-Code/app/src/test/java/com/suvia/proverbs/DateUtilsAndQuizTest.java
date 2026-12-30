@@ -1,9 +1,9 @@
 package com.suvia.proverbs;
 
-import com.suvia.proverbs.model.Proverb;
-import com.suvia.proverbs.model.QuizQuestion;
-import com.suvia.proverbs.util.DateUtils;
-import com.suvia.proverbs.util.QuizGenerator;
+import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.models.QuizQuestion;
+import com.suvia.proverbs.utils.DateUtils;
+import com.suvia.proverbs.utils.QuizGenerator;
 
 import org.junit.Test;
 

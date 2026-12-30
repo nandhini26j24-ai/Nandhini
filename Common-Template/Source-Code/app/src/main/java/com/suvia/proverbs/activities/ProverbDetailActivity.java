@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.detail;
+package com.suvia.proverbs.activities;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -16,9 +16,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.data.PreferencesManager;
-import com.suvia.proverbs.data.ProverbRepository;
-import com.suvia.proverbs.model.Proverb;
+import com.suvia.proverbs.database.PreferencesManager;
+import com.suvia.proverbs.database.ProverbRepository;
+import com.suvia.proverbs.models.Proverb;
 
 import java.util.Locale;
 

@@ -1,7 +1,7 @@
-package com.suvia.proverbs.util;
+package com.suvia.proverbs.utils;
 
-import com.suvia.proverbs.model.Proverb;
-import com.suvia.proverbs.model.QuizQuestion;
+import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.models.QuizQuestion;
 
 import java.util.ArrayList;
 import java.util.Collections;

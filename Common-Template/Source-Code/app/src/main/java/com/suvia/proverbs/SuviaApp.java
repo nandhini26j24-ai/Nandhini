@@ -4,7 +4,7 @@ import android.app.Application;
 
 import androidx.appcompat.app.AppCompatDelegate;
 
-import com.suvia.proverbs.data.PreferencesManager;
+import com.suvia.proverbs.database.PreferencesManager;
 
 public class SuviaApp extends Application {
     @Override

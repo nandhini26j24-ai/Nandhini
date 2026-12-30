@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.quiz;
+package com.suvia.proverbs.activities;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -14,11 +14,11 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.data.PreferencesManager;
-import com.suvia.proverbs.data.ProverbRepository;
-import com.suvia.proverbs.model.Proverb;
-import com.suvia.proverbs.model.QuizQuestion;
-import com.suvia.proverbs.util.QuizGenerator;
+import com.suvia.proverbs.database.PreferencesManager;
+import com.suvia.proverbs.database.ProverbRepository;
+import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.models.QuizQuestion;
+import com.suvia.proverbs.utils.QuizGenerator;
 
 import java.util.List;
 import java.util.Random;

@@ -1,4 +1,4 @@
-package com.suvia.proverbs.ui.favorites;
+package com.suvia.proverbs.fragments;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -16,12 +16,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.suvia.proverbs.R;
-import com.suvia.proverbs.data.PreferencesManager;
-import com.suvia.proverbs.data.ProverbRepository;
-import com.suvia.proverbs.model.CategoryProgress;
-import com.suvia.proverbs.model.Proverb;
-import com.suvia.proverbs.ui.detail.ProverbDetailActivity;
-import com.suvia.proverbs.ui.explore.ProverbAdapter;
+import com.suvia.proverbs.database.PreferencesManager;
+import com.suvia.proverbs.database.ProverbRepository;
+import com.suvia.proverbs.models.CategoryProgress;
+import com.suvia.proverbs.models.Proverb;
+import com.suvia.proverbs.activities.ProverbDetailActivity;
+import com.suvia.proverbs.adapters.ProverbAdapter;
 
 import java.util.List;
 
