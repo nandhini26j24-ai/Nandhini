@@ -2,6 +2,7 @@
 **/build/
 **/.gradle/
 *.apk
+!apk/suvia-1.0.0-debug.apk
 *.aab
 *.dex
 
