@@ -40,6 +40,7 @@ public class QuizActivity extends AppCompatActivity {
 
     private ProgressBar progressQuiz;
     private TextView tvCounter;
+    private TextView tvScore;
     private TextView tvPromptLabel;
     private TextView tvPrompt;
     private TextView tvSubtext;
@@ -62,6 +63,7 @@ public class QuizActivity extends AppCompatActivity {
 
         progressQuiz = findViewById(R.id.progress_quiz);
         tvCounter = findViewById(R.id.tv_quiz_counter);
+        tvScore = findViewById(R.id.tv_quiz_score);
         tvPromptLabel = findViewById(R.id.tv_quiz_prompt_label);
         tvPrompt = findViewById(R.id.tv_quiz_prompt);
         tvSubtext = findViewById(R.id.tv_quiz_subtext);
@@ -118,6 +120,7 @@ public class QuizActivity extends AppCompatActivity {
         int total = questions.size();
 
         tvCounter.setText("Question " + (currentIndex + 1) + " of " + total);
+        tvScore.setText("Score: " + score + "/" + total);
         progressQuiz.setProgress(Math.round(((currentIndex) * 100f) / total));
         tvPromptLabel.setText(q.getPromptLabel());
         tvPrompt.setText(q.getPromptText());
@@ -157,6 +160,7 @@ public class QuizActivity extends AppCompatActivity {
         if (isCorrect) {
             score++;
         }
+        tvScore.setText("Score: " + score + "/" + questions.size());
 
         int successColor = ContextCompat.getColor(this, R.color.suvia_success);
         int successBg = ContextCompat.getColor(this, R.color.suvia_success_bg);
@@ -194,6 +198,9 @@ public class QuizActivity extends AppCompatActivity {
         Intent intent = new Intent(this, QuizResultActivity.class);
         intent.putExtra(QuizResultActivity.EXTRA_SCORE, score);
         intent.putExtra(QuizResultActivity.EXTRA_TOTAL, questions.size());
+        intent.putExtra(QuizActivity.EXTRA_MODE, mode);
+        intent.putExtra(QuizActivity.EXTRA_COUNT, questions.size());
+        intent.putExtra(QuizActivity.EXTRA_CATEGORY_ID, categoryId);
         startActivity(intent);
         finish();
     }

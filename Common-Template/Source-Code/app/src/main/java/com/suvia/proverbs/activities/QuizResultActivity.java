@@ -21,6 +21,9 @@ public class QuizResultActivity extends AppCompatActivity {
         int score = getIntent().getIntExtra(EXTRA_SCORE, 0);
         int total = getIntent().getIntExtra(EXTRA_TOTAL, 0);
         int percent = total == 0 ? 0 : Math.round((score * 100f) / total);
+        String mode = getIntent().getStringExtra(QuizActivity.EXTRA_MODE);
+        int count = getIntent().getIntExtra(QuizActivity.EXTRA_COUNT, total > 0 ? total : 5);
+        long categoryId = getIntent().getLongExtra(QuizActivity.EXTRA_CATEGORY_ID, -1L);
 
         TextView tvScore = findViewById(R.id.tv_result_score);
         TextView tvPercent = findViewById(R.id.tv_result_percent);
@@ -37,7 +40,16 @@ public class QuizResultActivity extends AppCompatActivity {
             tvMessage.setText("Great start! Review the proverbs and try again.");
         }
 
-        findViewById(R.id.btn_result_retry).setOnClickListener(v -> finish());
+        findViewById(R.id.btn_result_retry).setOnClickListener(v -> {
+            Intent restart = new Intent(this, QuizActivity.class);
+            if (mode != null) {
+                restart.putExtra(QuizActivity.EXTRA_MODE, mode);
+            }
+            restart.putExtra(QuizActivity.EXTRA_COUNT, count);
+            restart.putExtra(QuizActivity.EXTRA_CATEGORY_ID, categoryId);
+            startActivity(restart);
+            finish();
+        });
         findViewById(R.id.btn_result_done).setOnClickListener(v -> {
             Intent intent = new Intent(this, MainActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
