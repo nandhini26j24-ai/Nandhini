@@ -74,7 +74,38 @@ public class ProverbRepository {
     }
 
     public List<Proverb> getFavoriteProverbs() {
-        return queryProverbs(null, null, null, true);
+        List<Proverb> list = new ArrayList<>();
+        String sql = "SELECT p." + SuviaDatabaseHelper.COL_PROV_ID + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_CATEGORY_ID + ", "
+                + "c." + SuviaDatabaseHelper.COL_CAT_NAME_EN + ", "
+                + "c." + SuviaDatabaseHelper.COL_CAT_NAME_TA + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_TAMIL + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_TRANSLIT + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_LITERAL + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_EQUIVALENT + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_MEANING_EN + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_MEANING_TA + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_EXAMPLE + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_DIFFICULTY + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_FAVORITE + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_LEARNED + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_CUSTOM + ", "
+                + "p." + SuviaDatabaseHelper.COL_PROV_CREATED_AT
+                + " FROM " + SuviaDatabaseHelper.TABLE_PROVERBS + " p "
+                + "INNER JOIN " + SuviaDatabaseHelper.TABLE_CATEGORIES + " c "
+                + "ON p." + SuviaDatabaseHelper.COL_PROV_CATEGORY_ID
+                + " = c." + SuviaDatabaseHelper.COL_CAT_ID + " "
+                + "INNER JOIN " + SuviaDatabaseHelper.TABLE_FAVORITES + " f "
+                + "ON p." + SuviaDatabaseHelper.COL_PROV_ID
+                + " = f." + SuviaDatabaseHelper.COL_FAV_PROVERB_ID
+                + " ORDER BY f." + SuviaDatabaseHelper.COL_FAV_SAVED_AT + " DESC";
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.rawQuery(sql, null)) {
+            while (cursor.moveToNext()) {
+                list.add(readProverb(cursor));
+            }
+        }
+        return list;
     }
 
     public Proverb getProverbById(long id) {
@@ -245,8 +276,7 @@ public class ProverbRepository {
     }
 
     public int getFavoriteCount() {
-        return queryCount("SELECT COUNT(*) FROM " + SuviaDatabaseHelper.TABLE_PROVERBS
-                + " WHERE " + SuviaDatabaseHelper.COL_PROV_FAVORITE + " = 1");
+        return queryCount("SELECT COUNT(*) FROM " + SuviaDatabaseHelper.TABLE_FAVORITES);
     }
 
     public List<CategoryProgress> getCategoryProgressList() {

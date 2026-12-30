@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -62,7 +63,11 @@ public class FavoritesFragment extends Fragment {
 
             @Override
             public void onFavoriteToggle(Proverb proverb, int position) {
-                repository.setFavorite(proverb.getId(), !proverb.isFavorite());
+                boolean next = !proverb.isFavorite();
+                repository.setFavorite(proverb.getId(), next);
+                Toast.makeText(requireContext(),
+                        next ? "Added to Favorites" : "Removed from Favorites",
+                        Toast.LENGTH_SHORT).show();
                 bindData();
             }
         });
