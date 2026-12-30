@@ -3,6 +3,11 @@
     <string name="app_name">SUVIA</string>
     <string name="app_tagline">Tamil &amp; English Proverbs</string>
 
+    <!-- Welcome Screen -->
+    <string name="welcome_tamil_subtitle">தமிழ் மற்றும் ஆங்கிலப் பழமொழிகள்</string>
+    <string name="welcome_description">Learn timeless wisdom side by side in Tamil and English, save your favorites, and test yourself with quick quizzes.</string>
+    <string name="welcome_get_started">Get Started</string>
+
     <!-- Bottom Navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_explore">Explore</string>
