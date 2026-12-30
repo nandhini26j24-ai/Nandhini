@@ -146,6 +146,20 @@ public class ProverbRepository {
         return chosen;
     }
 
+    public Proverb getRandomProverb(long excludeId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        String sql = BASE_SELECT
+                + " WHERE p." + SuviaDatabaseHelper.COL_PROV_ID + " != ?"
+                + " ORDER BY RANDOM() LIMIT 1";
+        try (Cursor cursor = db.rawQuery(sql, new String[]{String.valueOf(excludeId)})) {
+            if (cursor.moveToFirst()) {
+                return readProverb(cursor);
+            }
+        }
+        List<Proverb> all = getAllProverbs();
+        return all.isEmpty() ? null : all.get(0);
+    }
+
     public long getAdjacentProverbId(long currentId, boolean next) {
         return getAdjacentProverbId(currentId, null, next);
     }

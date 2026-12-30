@@ -23,6 +23,7 @@
     <string name="quick_categories">Categories</string>
     <string name="start_quiz_cta">Practice Quiz</string>
     <string name="explore_all_cta">Explore All</string>
+    <string name="random_proverb">Random Proverb</string>
     <string name="home_quick_actions">Quick Access</string>
     <string name="home_favorites_title">Favorites</string>
     <string name="home_favorites_sub">Saved proverbs</string>

@@ -142,6 +142,16 @@ public class HomeFragment extends Fragment {
             }
         });
 
+        view.findViewById(R.id.btn_random_proverb).setOnClickListener(v -> {
+            long excludeId = heroProverb != null ? heroProverb.getId() : -1L;
+            Proverb randomProverb = repository.getRandomProverb(excludeId);
+            if (randomProverb != null) {
+                Intent intent = new Intent(requireContext(), ProverbDetailActivity.class);
+                intent.putExtra(ProverbDetailActivity.EXTRA_PROVERB_ID, randomProverb.getId());
+                startActivity(intent);
+            }
+        });
+
         view.findViewById(R.id.card_home_favorites).setOnClickListener(v -> {
             if (getActivity() instanceof MainActivity) {
                 ((MainActivity) getActivity()).navigateToFavorites();
