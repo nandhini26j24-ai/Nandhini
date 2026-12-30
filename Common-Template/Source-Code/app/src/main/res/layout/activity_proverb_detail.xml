@@ -27,7 +27,7 @@
             android:orientation="vertical"
             android:padding="@dimen/screen_padding">
 
-            <!-- Tamil Card -->
+            <!-- Tamil Proverb Hero Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -57,17 +57,26 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:textColor="#F7C792"
+                        android:textColor="#F0D08A"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/label_tamil"
+                    android:textColor="#C6DFD2"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:id="@+id/tv_detail_tamil"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:lineSpacingMultiplier="1.3"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingMultiplier="1.35"
                     android:textColor="@color/suvia_on_primary"
                     android:textSize="22sp"
                     android:textStyle="bold" />
@@ -82,7 +91,7 @@
                     android:textStyle="italic" />
             </LinearLayout>
 
-            <!-- Quick Actions -->
+            <!-- Primary Actions -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -92,30 +101,28 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_detail_favorite"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    style="@style/Widget.SUVIA.Button.Outlined"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:text="@string/action_favorite"
-                    app:cornerRadius="12dp" />
+                    android:text="@string/action_favorite" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_detail_learned"
-                    style="@style/Widget.Material3.Button"
+                    style="@style/Widget.SUVIA.Button.Primary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:text="@string/action_mark_learned"
-                    app:cornerRadius="12dp" />
+                    android:text="@string/action_mark_learned" />
             </LinearLayout>
 
-            <!-- Secondary Actions -->
+            <!-- Utility Actions -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:gravity="center"
                 android:orientation="horizontal">
 
@@ -125,6 +132,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/action_speak"
+                    android:textAllCaps="false"
                     app:icon="@drawable/ic_volume" />
 
                 <com.google.android.material.button.MaterialButton
@@ -132,7 +140,8 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/action_copy" />
+                    android:text="@string/action_copy"
+                    android:textAllCaps="false" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_detail_share"
@@ -140,15 +149,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/action_share"
+                    android:textAllCaps="false"
                     app:icon="@drawable/ic_share" />
             </LinearLayout>
 
-            <!-- Explanation Card -->
+            <!-- English Equivalent Card -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.SUVIA.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="8dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -166,11 +176,12 @@
 
                     <TextView
                         android:id="@+id/tv_detail_equivalent"
+                        style="@style/TextAppearance.SUVIA.EnglishTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="@color/suvia_text_primary"
-                        android:textSize="17sp"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/suvia_primary"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <View
@@ -189,63 +200,99 @@
 
                     <TextView
                         android:id="@+id/tv_detail_literal"
+                        style="@style/TextAppearance.SUVIA.EnglishBody"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="@color/suvia_text_primary"
                         android:textSize="15sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Meaning & Moral Card (English + Tamil) -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.SUVIA.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
                         android:text="@string/label_meaning_en"
-                        android:textColor="@color/suvia_text_tertiary"
+                        android:textColor="@color/suvia_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tv_detail_meaning_en"
+                        style="@style/TextAppearance.SUVIA.EnglishBody"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="@color/suvia_text_primary"
+                        android:layout_marginTop="6dp"
                         android:textSize="15sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="12dp"
+                        android:background="@color/suvia_outline" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
                         android:text="@string/label_meaning_ta"
-                        android:textColor="@color/suvia_text_tertiary"
+                        android:textColor="@color/suvia_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tv_detail_meaning_ta"
+                        style="@style/TextAppearance.SUVIA.TamilBody"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:lineSpacingMultiplier="1.25"
-                        android:textColor="@color/suvia_text_primary"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingMultiplier="1.32"
                         android:textSize="15sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Usage Example Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.SUVIA.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/suvia_surface_variant">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
                         android:text="@string/label_example"
-                        android:textColor="@color/suvia_text_tertiary"
+                        android:textColor="@color/suvia_accent"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tv_detail_example"
+                        style="@style/TextAppearance.SUVIA.EnglishBody"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="@color/suvia_text_secondary"
-                        android:textSize="14sp"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/suvia_text_primary"
+                        android:textSize="15sp"
                         android:textStyle="italic" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -263,22 +310,20 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_previous"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.SUVIA.Button.Outlined"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
-            android:text="@string/action_previous"
-            app:cornerRadius="12dp" />
+            android:text="@string/action_previous" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_next"
-            style="@style/Widget.Material3.Button"
+            style="@style/Widget.SUVIA.Button.Primary"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
-            android:text="@string/action_next"
-            app:cornerRadius="12dp" />
+            android:text="@string/action_next" />
     </LinearLayout>
 </LinearLayout>
