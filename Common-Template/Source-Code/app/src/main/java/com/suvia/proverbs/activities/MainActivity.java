@@ -14,6 +14,7 @@ import com.suvia.proverbs.fragments.QuizFragment;
 
 public class MainActivity extends AppCompatActivity {
     private BottomNavigationView bottomNav;
+    private boolean suppressNavListener = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,6 +23,9 @@ public class MainActivity extends AppCompatActivity {
 
         bottomNav = findViewById(R.id.bottom_nav);
         bottomNav.setOnItemSelectedListener(item -> {
+            if (suppressNavListener) {
+                return true;
+            }
             int id = item.getItemId();
             if (id == R.id.nav_home) {
                 showFragment(new HomeFragment());
@@ -53,7 +57,9 @@ public class MainActivity extends AppCompatActivity {
                 categoryId == null ? -1L : categoryId,
                 searchQuery
         );
+        suppressNavListener = true;
         bottomNav.setSelectedItemId(R.id.nav_explore);
+        suppressNavListener = false;
         showFragment(fragment);
     }
 

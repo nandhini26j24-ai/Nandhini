@@ -1,12 +1,15 @@
 package com.suvia.proverbs.fragments;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.TypedValue;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -77,8 +80,17 @@ public class HomeFragment extends Fragment {
 
         TextInputEditText etHomeSearch = view.findViewById(R.id.et_home_search);
         etHomeSearch.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+            boolean isEnterKey = event != null
+                    && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == KeyEvent.ACTION_DOWN;
+            if (actionId == EditorInfo.IME_ACTION_SEARCH || isEnterKey) {
+                InputMethodManager imm = (InputMethodManager) requireContext()
+                        .getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null) {
+                    imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                }
                 String query = etHomeSearch.getText() == null ? "" : etHomeSearch.getText().toString().trim();
+                etHomeSearch.setText("");
                 if (getActivity() instanceof MainActivity) {
                     ((MainActivity) getActivity()).navigateToExplore(null, query);
                 }
