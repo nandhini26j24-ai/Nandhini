@@ -24,10 +24,12 @@ import java.util.Locale;
 
 public class ProverbDetailActivity extends AppCompatActivity implements TextToSpeech.OnInitListener {
     public static final String EXTRA_PROVERB_ID = "extra_proverb_id";
+    public static final String EXTRA_CATEGORY_ID = "extra_category_id";
 
     private ProverbRepository repository;
     private PreferencesManager prefs;
     private long currentProverbId;
+    private Long filterCategoryId;
     private Proverb currentProverb;
 
     private TextView tvCategory;
@@ -53,6 +55,8 @@ public class ProverbDetailActivity extends AppCompatActivity implements TextToSp
         repository = new ProverbRepository(this);
         prefs = new PreferencesManager(this);
         currentProverbId = getIntent().getLongExtra(EXTRA_PROVERB_ID, -1L);
+        long catExtra = getIntent().getLongExtra(EXTRA_CATEGORY_ID, -1L);
+        filterCategoryId = catExtra > 0 ? catExtra : null;
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar_detail);
         toolbar.setNavigationOnClickListener(v -> finish());
@@ -92,12 +96,12 @@ public class ProverbDetailActivity extends AppCompatActivity implements TextToSp
         findViewById(R.id.btn_detail_speak).setOnClickListener(v -> speakProverb());
 
         findViewById(R.id.btn_previous).setOnClickListener(v -> {
-            currentProverbId = repository.getAdjacentProverbId(currentProverbId, false);
+            currentProverbId = repository.getAdjacentProverbId(currentProverbId, filterCategoryId, false);
             bindProverb();
         });
 
         findViewById(R.id.btn_next).setOnClickListener(v -> {
-            currentProverbId = repository.getAdjacentProverbId(currentProverbId, true);
+            currentProverbId = repository.getAdjacentProverbId(currentProverbId, filterCategoryId, true);
             bindProverb();
         });
 

@@ -98,19 +98,25 @@ public class ProverbRepository {
     }
 
     public long getAdjacentProverbId(long currentId, boolean next) {
-        List<Proverb> all = getAllProverbs();
-        if (all.isEmpty()) {
+        return getAdjacentProverbId(currentId, null, next);
+    }
+
+    public long getAdjacentProverbId(long currentId, Long categoryId, boolean next) {
+        List<Proverb> list = (categoryId != null && categoryId > 0)
+                ? getProverbs(null, categoryId, "ALL")
+                : getAllProverbs();
+        if (list.isEmpty()) {
             return currentId;
         }
-        for (int i = 0; i < all.size(); i++) {
-            if (all.get(i).getId() == currentId) {
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).getId() == currentId) {
                 int target = next
-                        ? (i + 1) % all.size()
-                        : (i - 1 + all.size()) % all.size();
-                return all.get(target).getId();
+                        ? (i + 1) % list.size()
+                        : (i - 1 + list.size()) % list.size();
+                return list.get(target).getId();
             }
         }
-        return all.get(0).getId();
+        return list.get(0).getId();
     }
 
     private List<Proverb> queryProverbs(

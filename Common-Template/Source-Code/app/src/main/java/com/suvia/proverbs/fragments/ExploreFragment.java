@@ -104,6 +104,9 @@ public class ExploreFragment extends Fragment {
             public void onProverbClick(Proverb proverb) {
                 Intent intent = new Intent(requireContext(), ProverbDetailActivity.class);
                 intent.putExtra(ProverbDetailActivity.EXTRA_PROVERB_ID, proverb.getId());
+                if (selectedCategoryId != null && selectedCategoryId > 0) {
+                    intent.putExtra(ProverbDetailActivity.EXTRA_CATEGORY_ID, selectedCategoryId);
+                }
                 startActivity(intent);
             }
 
@@ -201,7 +204,11 @@ public class ExploreFragment extends Fragment {
         List<Proverb> list = repository.getProverbs(searchQuery, selectedCategoryId, selectedStatus);
         adapter.submitList(list);
         int count = list.size();
-        tvCount.setText("Showing " + count + (count == 1 ? " proverb" : " proverbs"));
+        String label = "Showing " + count + (count == 1 ? " proverb" : " proverbs");
+        if (selectedCategoryId != null && selectedCategoryId > 0 && !list.isEmpty()) {
+            label += " in " + list.get(0).getCategoryNameEn();
+        }
+        tvCount.setText(label);
         tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }
