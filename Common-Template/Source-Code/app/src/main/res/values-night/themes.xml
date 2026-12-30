@@ -20,5 +20,9 @@
 
         <item name="android:statusBarColor">@color/suvia_background</item>
         <item name="android:navigationBarColor">@color/suvia_surface</item>
+
+        <item name="materialButtonStyle">@style/Widget.SUVIA.Button.Primary</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.SUVIA.Button.Outlined</item>
+        <item name="materialCardViewStyle">@style/Widget.SUVIA.Card</item>
     </style>
 </resources>

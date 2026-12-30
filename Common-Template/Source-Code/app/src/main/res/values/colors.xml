@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Palette: Deep Teal + Warm Saffron -->
-    <color name="suvia_primary">#0F5C5C</color>
-    <color name="suvia_primary_dark">#0A3E3E</color>
-    <color name="suvia_primary_container">#D5ECEB</color>
+    <!-- Brand Palette: Dark Green, Cream & White -->
+    <color name="suvia_primary">#1B4332</color>
+    <color name="suvia_primary_dark">#112D21</color>
+    <color name="suvia_primary_container">#E3EFE8</color>
     <color name="suvia_on_primary">#FFFFFF</color>
-    <color name="suvia_on_primary_container">#083535</color>
+    <color name="suvia_on_primary_container">#133526</color>
 
-    <color name="suvia_accent">#D9822B</color>
-    <color name="suvia_accent_container">#FCEAD6</color>
+    <color name="suvia_accent">#B07D2B</color>
+    <color name="suvia_accent_container">#F6EBD4</color>
     <color name="suvia_on_accent">#FFFFFF</color>
-    <color name="suvia_on_accent_container">#5C3207</color>
+    <color name="suvia_on_accent_container">#4F350B</color>
 
-    <!-- Surfaces -->
-    <color name="suvia_background">#F6F8F7</color>
+    <!-- Surfaces: Warm Cream Background + Crisp White Cards -->
+    <color name="suvia_background">#FAF6EE</color>
     <color name="suvia_surface">#FFFFFF</color>
-    <color name="suvia_surface_variant">#ECF1F0</color>
-    <color name="suvia_outline">#CFD8D6</color>
+    <color name="suvia_surface_variant">#F2ECE0</color>
+    <color name="suvia_outline">#DFD6C5</color>
 
     <!-- Typography -->
-    <color name="suvia_text_primary">#162424</color>
-    <color name="suvia_text_secondary">#4F6362</color>
-    <color name="suvia_text_tertiary">#758988</color>
+    <color name="suvia_text_primary">#1B2A22</color>
+    <color name="suvia_text_secondary">#4C6054</color>
+    <color name="suvia_text_tertiary">#73857A</color>
 
     <!-- Semantic -->
-    <color name="suvia_success">#237A4B</color>
-    <color name="suvia_success_bg">#DFF3E7</color>
-    <color name="suvia_error">#B9382C</color>
-    <color name="suvia_error_bg">#FBE4E2</color>
-    <color name="suvia_favorite">#D64550</color>
-    <color name="suvia_streak">#E07A16</color>
+    <color name="suvia_success">#236B42</color>
+    <color name="suvia_success_bg">#E0F2E7</color>
+    <color name="suvia_error">#A8382B</color>
+    <color name="suvia_error_bg">#F9E3E0</color>
+    <color name="suvia_favorite">#C94747</color>
+    <color name="suvia_streak">#C47D1A</color>
 </resources>
