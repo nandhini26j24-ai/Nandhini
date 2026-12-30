@@ -1,9 +1,9 @@
 # SUVIA SQLite Database Schema
 
-- **Database file:** `suvia_proverbs.db` (version `2`)
+- **Database file:** `suvia_proverbs.db` (version `3`)
 - **Java Helper:** `com.suvia.proverbs.database.SuviaDatabaseHelper`
 - **Repository:** `com.suvia.proverbs.database.ProverbRepository`
-- **Seed Data:** `com.suvia.proverbs.database.ProverbSeedData` (48 curated Tamil–English proverbs across 8 categories)
+- **Seed Data:** `com.suvia.proverbs.database.ProverbSeedData` (100 unique Tamil–English proverbs across 8 categories, duplicate-safe)
 
 ## Tables
 

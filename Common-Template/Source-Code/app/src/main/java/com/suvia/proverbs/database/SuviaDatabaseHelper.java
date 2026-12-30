@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class SuviaDatabaseHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "suvia_proverbs.db";
-    public static final int DATABASE_VERSION = 2;
+    public static final int DATABASE_VERSION = 3;
 
     // categories table
     public static final String TABLE_CATEGORIES = "categories";
@@ -141,6 +141,9 @@ public class SuviaDatabaseHelper extends SQLiteOpenHelper {
                     + "SELECT " + COL_PROV_ID + ", " + COL_PROV_CREATED_AT
                     + " FROM " + TABLE_PROVERBS
                     + " WHERE " + COL_PROV_FAVORITE + " = 1");
+        }
+        if (oldVersion < 3) {
+            ProverbSeedData.seedAdditionalProverbs(db);
         }
     }
 }
